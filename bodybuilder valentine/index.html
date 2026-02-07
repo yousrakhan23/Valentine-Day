@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stronger Together 💪❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Bebas+Neue&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-red: #FF0040;
+            --electric-blue: #00F0FF;
+            --deep-black: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --steel-gray: #2D2D2D;
+            --iron-gray: #3D3D3D;
+            --gold-metal: #FFD700;
+            --silver: #C0C0C0;
+            --blood-red: #8B0000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background: var(--deep-black);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 64, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 64, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridPulse 4s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Scanline Effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                transparent 50%, 
+                rgba(0, 0, 0, 0.1) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 1;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(4px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--neon-red);
+            box-shadow: 0 0 30px rgba(255, 0, 64, 0.3);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, var(--neon-red), var(--gold-metal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 64, 0.5);
+            animation: logoGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-red), var(--gold-metal));
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--neon-red);
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-red);
+            text-shadow: 0 0 10px var(--neon-red);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 64, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            z-index: 10;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 8rem;
+            font-weight: 700;
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--neon-red), var(--gold-metal), var(--neon-red));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite, heroEntry 1s ease-out;
+            text-transform: uppercase;
+            text-shadow: 0 0 80px rgba(255, 0, 64, 0.6);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes heroEntry {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-subtitle {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            color: #fff;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+            text-transform: uppercase;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--silver);
+            letter-spacing: 3px;
+            animation: fadeInUp 1.5s ease-out 0.6s both;
+            font-weight: 300;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '▼';
+            font-size: 2rem;
+            color: var(--neon-red);
+            text-shadow: 0 0 20px var(--neon-red);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+        }
+
+        /* Section Styling */
+        .section {
+            position: relative;
+            min-height: 100vh;
+            padding: 8rem 2rem;
+            z-index: 10;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 6px;
+            background: linear-gradient(90deg, var(--neon-red), var(--gold-metal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--silver);
+            margin-bottom: 5rem;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Strength Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--steel-gray), var(--charcoal));
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--neon-red), var(--gold-metal));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--neon-red);
+            box-shadow: 0 20px 60px rgba(255, 0, 64, 0.4);
+        }
+
+        .stat-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            color: var(--neon-red);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(255, 0, 64, 0.5);
+        }
+
+        .stat-label {
+            font-size: 1.3rem;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .stat-description {
+            font-size: 1rem;
+            color: var(--silver);
+            line-height: 1.6;
+        }
+
+        /* Journey Timeline */
+        .journey-container {
+            position: relative;
+            padding: 4rem 0;
+        }
+
+        .journey-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--neon-red), var(--gold-metal));
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--neon-red);
+        }
+
+        .journey-item {
+            position: relative;
+            margin-bottom: 5rem;
+            display: flex;
+            align-items: center;
+            animation: slideIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .journey-item:nth-child(1) { animation-delay: 0.2s; }
+        .journey-item:nth-child(2) { animation-delay: 0.4s; }
+        .journey-item:nth-child(3) { animation-delay: 0.6s; }
+        .journey-item:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .journey-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .journey-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .journey-content {
+            flex: 1;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--steel-gray), var(--charcoal));
+            border-radius: 15px;
+            margin: 0 3rem;
+            border: 2px solid var(--iron-gray);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .journey-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 64, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .journey-content:hover::before {
+            left: 100%;
+        }
+
+        .journey-content:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-red);
+            box-shadow: 0 15px 40px rgba(255, 0, 64, 0.3);
+        }
+
+        .journey-date {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            color: var(--gold-metal);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .journey-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--neon-red);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .journey-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .journey-marker {
+            width: 30px;
+            height: 30px;
+            background: var(--gold-metal);
+            border: 5px solid var(--charcoal);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px var(--neon-red), 0 0 30px var(--neon-red);
+            z-index: 10;
+            animation: markerPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes markerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Power Grid - Reasons */
+        .power-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .power-card {
+            background: linear-gradient(135deg, var(--charcoal), var(--steel-gray));
+            padding: 3rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--neon-red);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .power-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 0, 64, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .power-card:hover::after {
+            opacity: 1;
+        }
+
+        .power-card:hover {
+            transform: translateX(15px);
+            border-left-width: 8px;
+            box-shadow: -10px 10px 40px rgba(255, 0, 64, 0.3);
+        }
+
+        .power-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .power-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--gold-metal);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .power-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        /* Final Message */
+        .final-section {
+            position: relative;
+            text-align: center;
+            padding: 10rem 2rem;
+            background: linear-gradient(135deg, var(--blood-red), var(--deep-black));
+            overflow: hidden;
+        }
+
+        .final-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(255, 0, 64, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(255, 215, 0, 0.2) 0%, transparent 50%);
+            animation: finalGlow 5s ease-in-out infinite;
+        }
+
+        @keyframes finalGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .final-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .final-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 6rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, var(--neon-red), var(--gold-metal), var(--neon-red));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            text-transform: uppercase;
+            text-shadow: 0 0 60px rgba(255, 0, 64, 0.6);
+        }
+
+        .final-message {
+            font-size: 1.5rem;
+            line-height: 2;
+            color: #fff;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .final-signature {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: var(--gold-metal);
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+        /* Particle System */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--neon-red);
+            box-shadow: 0 0 10px var(--neon-red);
+            animation: particleFloat 8s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(var(--tx));
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 4.5rem;
+            }
+
+            .section-title {
+                font-size: 3.5rem;
+            }
+
+            .journey-line {
+                left: 0;
+            }
+
+            .journey-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+            }
+
+            .journey-content {
+                margin-left: 3rem;
+                margin-right: 0;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .final-title {
+                font-size: 3.5rem;
+            }
+
+            .power-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Grid Background -->
+    <div class="grid-bg"></div>
+    
+    <!-- Scanlines -->
+    <div class="scanlines"></div>
+
+    <!-- Particles -->
+    <div class="particles" id="particlesContainer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">UNSTOPPABLE</div>
+        <ul class="nav-links">
+            <li><a href="#strength">STRENGTH</a></li>
+            <li><a href="#journey">JOURNEY</a></li>
+            <li><a href="#power">POWER</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>STRONGER TOGETHER</h1>
+            <div class="hero-subtitle">YOU + ME = UNSTOPPABLE</div>
+            <div class="hero-tagline">Building Dreams, One Rep at a Time</div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Strength Stats Section -->
+    <section class="section" id="strength">
+        <div class="container">
+            <h2 class="section-title">YOUR POWER</h2>
+            <div class="section-subtitle">The Numbers Behind Your Strength</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💪</div>
+                    <div class="stat-number">365</div>
+                    <div class="stat-label">Days of Dedication</div>
+                    <div class="stat-description">
+                        Every single day you push yourself harder. Your discipline inspires me to be better in everything I do.
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Pure Determination</div>
+                    <div class="stat-description">
+                        You never give up. Whether it's in the gym or in life, you face every challenge with unwavering strength.
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-number">INFINITE</div>
+                    <div class="stat-label">Energy & Passion</div>
+                    <div class="stat-description">
+                        Your energy is contagious. You make me believe that anything is possible when we're together.
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">My Motivation</div>
+                    <div class="stat-description">
+                        Watching you chase your goals makes me want to crush mine. You're my daily dose of inspiration.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section class="section" id="journey">
+        <div class="container">
+            <h2 class="section-title">OUR JOURNEY</h2>
+            <div class="section-subtitle">Every Milestone, Every Victory</div>
+            <div class="journey-container">
+                <div class="journey-line"></div>
+                
+                <div class="journey-item">
+                    <div class="journey-content">
+                        <div class="journey-date">THE FIRST SET</div>
+                        <div class="journey-title">When We Met</div>
+                        <div class="journey-description">
+                            I saw your determination at the gym and knew you were different. Your focus, your drive - I was drawn to your strength from day one.
+                        </div>
+                    </div>
+                    <div class="journey-marker"></div>
+                    <div style="flex: 1;"></div>
+                </div>
+
+                <div class="journey-item">
+                    <div style="flex: 1;"></div>
+                    <div class="journey-marker"></div>
+                    <div class="journey-content">
+                        <div class="journey-date">BUILDING FOUNDATIONS</div>
+                        <div class="journey-title">Our First Workout Together</div>
+                        <div class="journey-description">
+                            You pushed me harder than I've ever pushed myself. That's when I realized - together, we're capable of anything.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="journey-item">
+                    <div class="journey-content">
+                        <div class="journey-date">BREAKING LIMITS</div>
+                        <div class="journey-title">Falling for Your Strength</div>
+                        <div class="journey-description">
+                            Not just your physical strength, but the strength of your character. Your kindness, your loyalty, your heart - that's true power.
+                        </div>
+                    </div>
+                    <div class="journey-marker"></div>
+                    <div style="flex: 1;"></div>
+                </div>
+
+                <div class="journey-item">
+                    <div style="flex: 1;"></div>
+                    <div class="journey-marker"></div>
+                    <div class="journey-content">
+                        <div class="journey-date">TODAY & FOREVER</div>
+                        <div class="journey-title">Our Future Together</div>
+                        <div class="journey-description">
+                            Every day with you makes me stronger. Together, we'll conquer every challenge, celebrate every victory, and build an unstoppable future.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Power Reasons Section -->
+    <section class="section" id="power">
+        <div class="container">
+            <h2 class="section-title">WHY YOU'RE MY CHAMPION</h2>
+            <div class="section-subtitle">The Real Strength I See in You</div>
+            <div class="power-grid">
+                <div class="power-card">
+                    <div class="power-icon">🎯</div>
+                    <div class="power-title">Your Focus</div>
+                    <div class="power-description">
+                        When you set a goal, nothing can stop you. Your laser focus teaches me the power of dedication and commitment.
+                    </div>
+                </div>
+                <div class="power-card">
+                    <div class="power-icon">💎</div>
+                    <div class="power-title">Your Discipline</div>
+                    <div class="power-description">
+                        5 AM workouts, meal prep, never missing a session - your discipline is unmatched. You make greatness look effortless.
+                    </div>
+                </div>
+                <div class="power-card">
+                    <div class="power-icon">🛡️</div>
+                    <div class="power-title">Your Protection</div>
+                    <div class="power-description">
+                        You make me feel safe in every way. Your strength isn't just physical - it's in how you care for and protect those you love.
+                    </div>
+                </div>
+                <div class="power-card">
+                    <div class="power-icon">⭐</div>
+                    <div class="power-title">Your Humility</div>
+                    <div class="power-description">
+                        Despite all your strength and achievements, you stay humble. You lift others up and inspire everyone around you.
+                    </div>
+                </div>
+                <div class="power-card">
+                    <div class="power-icon">❤️</div>
+                    <div class="power-title">Your Heart</div>
+                    <div class="power-description">
+                        Behind all the muscle and power is the biggest, most loving heart. The way you love me is the greatest strength of all.
+                    </div>
+                </div>
+                <div class="power-card">
+                    <div class="power-icon">🚀</div>
+                    <div class="power-title">Your Ambition</div>
+                    <div class="power-description">
+                        You don't just dream - you execute. Your relentless pursuit of excellence inspires me to reach for my own greatness.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Message -->
+    <section class="final-section">
+        <div class="final-content">
+            <h2 class="final-title">HAPPY VALENTINE'S DAY</h2>
+            <p class="final-message">
+                You are my strength, my motivation, and my greatest love.<br>
+                Together, we are UNSTOPPABLE.<br>
+                Here's to conquering life side by side, one challenge at a time.<br>
+                I love you more than words can express, my champion. 💪❤️
+            </p>
+            <div class="final-signature">Forever Your Biggest Fan</div>
+        </div>
+    </section>
+
+    <script>
+        // Create particle system
+        const particlesContainer = document.getElementById('particlesContainer');
+        
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            particlesContainer.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 15000);
+        }
+        
+        // Create particles periodically
+        setInterval(createParticle, 400);
+        for(let i = 0; i < 20; i++) {
+            setTimeout(createParticle, i * 200);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'none';
+                    setTimeout(() => {
+                        entry.target.style.animation = '';
+                    }, 10);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .power-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero-content');
+            parallaxElements.forEach(el => {
+                el.style.transform = `translateY(${scrolled * 0.5}px)`;
+            });
+        });
+
+        // Add glow effect to cards on mouse move
+        document.querySelectorAll('.stat-card, .power-card, .journey-content').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', x + 'px');
+                card.style.setProperty('--mouse-y', y + 'px');
+            });
+        });
+    </script>
+</body>
+</html>
